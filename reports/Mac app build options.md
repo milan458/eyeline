@@ -1,87 +1,84 @@
-# Mac app build options from the directories
+# Mac app market overview and build options
 
-20 December 2026. Companion to `Mac app directory list.csv` (1,762 listings) and `TrustMRR desktop app shortlist.md` (verified revenue).
+20 December 2026. Companion to `Mac app directory list.csv` (15,761 listings) and `TrustMRR desktop app shortlist.md` (verified revenue). This version replaces the earlier one, which covered only three directories.
 
 ## What was read
 
-| Directory | Listings captured | What it gives |
+| Source | Listings | What it tells us |
 |---|---:|---|
-| MacPip (macpip.com) | 1,537 apps, every one | Name, category, price, description, launch votes for 232 apps |
-| MacMenuBar (macmenubar.com) | 158 most recent | Name and description |
-| Discover Mac Apps (discovermacapps.com) | 67 | Names only |
+| Homebrew casks (formulae.brew.sh) | 7,025 | Installs in the last 30 and 365 days. The only hard usage numbers, but the audience is developers |
+| MacUpdate | 4,970 | Price, rating and lifetime download counts. The 40 most recently updated apps in each of 178 categories, plus category totals |
+| MacMenuBar | 1,663 | Names of every menu bar app it lists; descriptions for the newest 158 |
+| MacPip | 1,537 | Every app, with price, category and launch votes. New indie launches |
+| Setapp | 499 | The curated subscription catalogue, with user ratings. Apps a paid service chose to carry |
+| Discover Mac Apps | 67 | Names only |
 
-MacPip also republishes Homebrew install counts, used below as a demand signal. Mac Toolbox and Indie Island turned out not to be directories (one is a single app, the other a portfolio site), so they are not in the list.
+Not read: AlternativeTo refuses automated visits. The Mac App Store's paid and top-grossing chart feeds returned no entries. Product Hunt is not reachable from this session.
 
-## The shape of the market
+## The market in five facts
 
-- **Pricing.** Of 1,537 MacPip apps, 502 are free, 760 are one-time purchases (340 of those with a free tier), and 176 have a subscription. The median one-time price is $9.99 in most categories. Screen recording is the exception at about $27.
-- **Biggest categories.** Productivity 471, utilities 267, menu bar 243, developer tools 145, files and storage 140, audio and video 134, AI 114.
-- **Launch votes are flat.** Average votes per launch sit between 15 and 30 in nearly every category, so votes say little about which category buyers prefer.
+1. **Free open-source apps own most everyday utilities.** On Homebrew in the last year: Rectangle (window snapping) 137,000 installs, Maccy (clipboard) 108,000, Stats (system monitor) 181,000, Ice, Hidden Bar and Thaw (menu bar managers) 131,000 between them, AppCleaner and Pearcleaner (uninstallers) 90,000.
+2. **AI coding tools are the growth story.** About 155 casks, 5.1 million installs in a year, 19% of all cask installs, and growing faster than Homebrew overall.
+3. **Indie launches cluster at $9.99 one-time.** That is the median in most MacPip categories. Screen recording is the exception at about $27.
+4. **Setapp's nine "Hot" apps are all old categories:** CleanMyMac, Bartender, CleanShot X, Paste, TextSniper, AlDente Pro, ClearVPN, Spark Mail and Nitro PDF Pro. Buyers pay for polish in a known job, not for novelty.
+5. **MacUpdate's biggest categories are file management (702 apps), photo editors (547) and word processing (375).** Its paid leaders are older, higher-priced apps: ScreenFlow at $169, Folx Pro at $20, Typinator at $40.
 
-## How crowded each niche is
+## Niches compared across sources
 
-Counts are keyword matches on name and description across MacPip, so they are approximate.
+"Free leaders" means free apps with large Homebrew install counts. Counts are keyword matches, so they are approximate.
 
-| Niche | Apps | Free | Read |
-|---|---:|---:|---|
-| Cleaners and disk space | 58 | 15 | Crowded; the single most-voted launch (MacZentra, 62 votes) is here |
-| Notch apps | 48 | 8 | Crowded; weak revenue on TrustMRR |
-| Screenshots | 40 | 14 | Crowded |
-| Dictation and transcription | 40 | 14 | Crowded |
-| AI usage and coding-agent companions | 39 | 11 | Crowded already; 61 apps in the coding-agents category |
-| Clipboard | 38 | 9 | Crowded |
-| Wallpaper, weather and desktop ambience | 34 | 14 | Crowded, with a $1.99 rival |
-| Window tiling | 26 | 2 | Paid, but Rectangle is free with 129,000 Homebrew installs a year |
-| Dock apps | 21 | 3 | Mostly paid; two earn about $50k each on TrustMRR |
-| Markdown | 20 | 12 | Mostly free |
-| Screen recording | 14 | 1 | Almost all paid, highest prices |
-| Display and brightness | 12 | 1 | Almost all paid; BetterDisplay has 102,000 Homebrew installs a year |
-| Break, eye and posture reminders | 8 | 3 | Thin |
-| Keyboard sounds | 4 | 0 | Thin, all paid, high votes (Kiiwi 41) |
-| Download managers | 3 | 2 | Thin; Motrix (open source) is trending on Homebrew at 4,092 installs in 30 days |
+| Niche | New launches (MacPip) | Setapp apps | Homebrew installs, 12 months | Paid leaders | Free leaders | Verdict |
+|---|---:|---:|---:|---|---|---|
+| Dock apps | 21 (3 free) | 5 | 15,000 | ExtraDock, Cooldock (about $50k each, TrustMRR); uBar $39 | None of size | **Open** |
+| Screen recording | 14 (1 free) | 3 | 95,000 | ScreenFlow $169, Screen Studio, Screen Charm $79 | OBS 66,000 | **Open at mid price** |
+| Download managers | 3 (2 free) | 1 | 42,000 | Folx Pro $20 (125,000 MacUpdate downloads), Downie | Motrix 11,000 | **Open** |
+| Automatic time tracking | 3 (2 free) | 2 | 11,000 | Timing (subscription), OfficeTime $69 | ActivityWatch 4,000 | **Open** |
+| Text expansion | 6 (2 free) | 1 | 15,000 | Typinator $40 (171,000 downloads), TextExpander | Espanso 10,000 | Possible |
+| Per-app volume and EQ | 11 (2 free) | 0 | 30,000 | SoundSource | FineTune 21,000 | Possible, hard to build |
+| Display and brightness | 12 (1 free) | 2 | 158,000 | BetterDisplay, Lunar $23 | MonitorControl 34,000 | Strong incumbents |
+| Keep awake | 10 (1 free) | 3 | 111,000 | Lungo | Caffeine, KeepingYouAwake | Free wins |
+| Menu bar managers | 4 | 1 | 131,000 | Bartender | Ice, Hidden Bar, Thaw | Free wins |
+| Window management | 16 (1 free) | 1 | 169,000 | Moom $18 | Rectangle | Free wins |
+| Clipboard | 38 (9 free) | 3 | 142,000 | Paste, Unclutter $24 | Maccy | Crowded, free wins |
+| Cleaners and uninstallers | 59 (13 free) | 9 | 218,000 | CleanMyMac | AppCleaner, Pearcleaner | Crowded |
+| Dictation | 40 (14 free) | 2 | 110,000 | Wispr Flow, Superwhisper, Voicy | Handy 26,000 | Crowded |
+| Screenshots | 41 (14 free) | 6 | 59,000 | CleanShot X, Snagit $39 | Shottr 30,000 | Crowded |
+| Notch apps | 48 (8 free) | 6 | 12,000 | NotchNook $15 | Several | Crowded, low demand |
+| Break, eye and posture | 5 (1 free) | 1 | 1,000 | Rest Time $13 | — | Little demand |
+| Keyboard sounds | 4 | 2 | under 100 | Klack | — | Little demand |
 
 ## Options
 
-Ranked by how well the evidence supports them. Revenue figures are from TrustMRR profiles read on 19 December 2026.
+### 1. Dock companion with live widgets — still first
 
-### 1. Dock companion with live widgets
-
-- **Evidence:** ExtraDock made $51k in 12 months and Cooldock $49k since June 2026. Only 3 of 21 dock apps in the directory are free. Ganella ("live widgets on every icon", $9.99) and Dlock ($5–$9) launched in the last five weeks, so the niche is filling.
-- **Improve on:** rivals charge $15–$37 per Mac with yearly licences; a single one-time price, multi-monitor behaviour and a lighter footprint are the openings.
-- **Risk:** medium build; one developer owns both leaders.
+The only niche with verified five-figure revenue for small one-time apps, few free rivals and no dominant free app. Low Homebrew numbers mean its buyers are not developers; the two leaders sell through search and Instagram. Setapp already carries five dock apps, so that channel accepts them.
 
 ### 2. Screen recorder with automatic zoom
 
-- **Evidence:** 13 of 14 are paid, the median price is about $27, and Screen Charm, ScreenSage Pro and CursorClip have $11k–$59k all-time on TrustMRR.
-- **Improve on:** Screen Charm is $79; a $29 one-time recorder with fast export is the gap Cuttle ("cuts the waiting", 33 votes) is also going after.
-- **Risk:** the largest build here, and Screen Studio is the established name.
+Buyers pay the highest prices here and the free leader (OBS) serves a different need. The gap is between free tools and $79–$169 products. It is the largest build.
 
-### 3. Break, eye-rest and posture reminder
+### 3. Native download manager — moved up
 
-- **Evidence:** only 8 apps; Eye Monitor got 27 votes; SuperShrimp (posture) made $7.5k in 12 months.
-- **Improve on:** most are plain timers; using the camera on-device for posture and screen distance, with a friendly on-screen character, fits a playful portfolio.
-- **Risk:** small market; SuperShrimp's revenue has faded to $46 in the last 30 days.
+Folx Pro has 125,000 MacUpdate downloads and Downie is in Setapp, yet only three download managers launched on MacPip. The free leader, Motrix, is an Electron app. A native one-time-price app has room.
 
-### 4. Native download manager
+### 4. Automatic time tracker at a one-time price — new
 
-- **Evidence:** three listed. Motrix, an Electron app, is on the Homebrew trending list at five times its usual month, and Grabbit ($9.99) got 28 votes.
-- **Improve on:** a native, notarised app with browser extensions and a clean queue.
-- **Risk:** free alternatives exist, and browser-extension upkeep is ongoing work.
+Timing, the leader, is a subscription. Only three launches on MacPip and a small free alternative. A private, local tracker sold once would be distinct on price alone.
 
-### 5. Small "desk feel" apps sold as a bundle
+### 5. Text expander or per-app volume mixer — possible
 
-- **Evidence:** keyboard-sound apps are all paid with the highest average votes; a four-app bundle at $18.99 is already being sold on MacPip.
-- **Improve on:** this is the cheapest option to build and the one that cross-sells best with an existing ambience app.
-- **Risk:** Klack is the known name at about $5, and revenue per app is small.
+Both have a paid incumbent with real numbers and few new entrants. Raycast's free snippets weaken the first; audio-driver work makes the second hard.
 
-## What to avoid
+## Changes from the earlier version
 
-- **Notch-first apps, cleaners, clipboard managers, screenshots and dictation:** 38–58 listings each.
-- **AI coding usage trackers:** recommended yesterday from TrustMRR revenue, but the directory shows 39 of them, 11 free. Downgraded.
-- **Window tiling and Markdown viewers:** strong free incumbents.
+- **Break and posture reminders, and keyboard sounds:** dropped. Every source shows very little demand.
+- **Download manager:** moved up on MacUpdate and Setapp evidence.
+- **AI coding usage trackers:** huge and growing category, but 39 trackers already exist and the tools themselves keep adding usage displays.
 
 ## Limits
 
-- MacPip opened on 30 October 2026 and describes its own audience as small. It over-represents new indie launches; votes can come from other makers.
-- The directories show supply, not demand. Only the TrustMRR figures and Homebrew installs speak to demand, and neither covers Mac App Store sales.
-- MacMenuBar's full catalogue is larger than the 158 entries captured; Setapp, MacUpdate and AlternativeTo were not read.
+- **No sales data beyond TrustMRR.** Homebrew counts installs by developers; MacUpdate downloads are lifetime totals, some going back many years; neither is revenue.
+- **Mac App Store is missing.** Its paid charts could not be read, so consumer buying there is not reflected.
+- **MacUpdate is a sample:** the 40 most recently updated apps per category, not all of its catalogue.
+- **Niche counts are keyword matches** and can include unrelated apps.
+- **Homebrew's 30-day and 365-day totals disagree** (the 30-day rate is about twice the yearly average), so growth claims here are only relative to that baseline.
